@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Prompting Craft — From First Word to Master: A Complete Course in Writing Prompts That Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#22201d;        /* near-black warm */
+  --ink-soft:#46423c;
+  --paper:#fbfaf7;      /* off-white, not cream-cliche */
+  --sage:#67785a;
+  --sage-dk:#3f4b35;
+  --sage-tint:#eef0ea;
+  --clay:#b07a4f;
+  --clay-tint:#f3e9e0;
+  --line:#e3e0d8;
+  --grey:#7d786f;
+  --maxw:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif;
+  font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ── layout shell with sticky side nav on wide screens ── */
+.shell{display:block}
+.sidenav{
+  position:fixed;top:0;left:0;width:280px;height:100vh;overflow-y:auto;
+  padding:40px 26px;border-right:1px solid var(--line);background:var(--paper);
+  display:none;
+}
+.sidenav .brand{font-family:"Fraunces",serif;font-weight:600;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
+.sidenav .brand small{display:block;font-family:"Inter";font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:6px}
+.sidenav nav{margin-top:30px;display:flex;flex-direction:column;gap:2px}
+.sidenav nav a{
+  display:flex;gap:10px;align-items:baseline;
+  color:var(--ink-soft);text-decoration:none;font-size:14px;line-height:1.35;
+  padding:8px 10px;border-radius:7px;transition:background .15s,color .15s;
+}
+.sidenav nav a:hover{background:var(--sage-tint);color:var(--sage-dk)}
+.sidenav nav a.active{background:var(--sage-tint);color:var(--sage-dk);font-weight:500}
+.nav__num{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--clay);min-width:20px}
+@media(min-width:1080px){
+  .sidenav{display:block}
+  .shell{margin-left:280px}
+}
+
+/* ── hero ── */
+.hero{padding:120px 0 70px;border-bottom:1px solid var(--line)}
+.hero .eyebrow{color:var(--clay)}
+.hero h1{
+  font-family:"Fraunces",serif;font-weight:600;
+  font-size:clamp(44px,8vw,84px);line-height:.98;letter-spacing:-.025em;
+  margin:.15em 0 .1em;color:var(--ink);
+}
+.hero .sub{font-family:"Fraunces",serif;font-weight:400;font-style:italic;font-size:clamp(20px,3.4vw,30px);color:var(--sage-dk);line-height:1.25;margin:0 0 26px;max-width:18ch}
+.hero .tag{font-size:17px;color:var(--ink-soft);max-width:46ch;border-left:3px solid var(--sage);padding-left:18px}
+.hero .meta{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px}
+.hero .chip{font-size:13px;letter-spacing:.04em;color:var(--sage-dk);background:var(--sage-tint);border-radius:999px;padding:6px 14px}
+
+.eyebrow{font-family:"Inter";font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);margin:0}
+
+/* ── welcome ── */
+.welcome{padding:64px 0;border-bottom:1px solid var(--line)}
+.welcome h2,.module__head h2{
+  font-family:"Fraunces",serif;font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(30px,5vw,42px);line-height:1.05;margin:.1em 0 .5em;color:var(--ink);
+}
+.welcome h3{font-family:"Fraunces",serif;font-weight:600;font-size:24px;margin:1.6em 0 .5em}
+p{margin:0 0 1.1em}
+.lede{font-size:19px;color:var(--ink-soft)}
+ol.howto{padding-left:0;list-style:none;counter-reset:h;margin:0}
+ol.howto li{counter-increment:h;position:relative;padding:0 0 1em 46px;color:var(--ink-soft)}
+ol.howto li::before{content:counter(h);position:absolute;left:0;top:0;font-family:"JetBrains Mono",monospace;font-size:13px;color:#fff;background:var(--sage);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* ── modules ── */
+.module{padding:72px 0;border-bottom:1px solid var(--line)}
+.module__head{margin-bottom:8px}
+.sub{margin-top:40px}
+.sub h3{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(21px,3vw,27px);letter-spacing:-.01em;color:var(--sage-dk);margin:0 0 .5em;line-height:1.2}
+
+/* ── prompt panels (the signature element) ── */
+.panel{margin:22px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.panel__label{font-family:"Inter";font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:11px 18px;border-bottom:1px solid var(--line)}
+.panel__body{
+  font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.65;
+  margin:0;padding:18px;white-space:pre-wrap;word-break:break-word;color:var(--ink);
+}
+.panel--strong{border-left:4px solid var(--sage)}
+.panel--strong .panel__label{color:var(--sage-dk);background:var(--sage-tint)}
+.panel--weak{border-left:4px solid var(--clay)}
+.panel--weak .panel__label{color:var(--clay);background:var(--clay-tint)}
+
+/* ── drill ── */
+.drill{margin:42px 0 0;background:var(--sage-dk);color:#f4f6f1;border-radius:14px;padding:30px 32px}
+.drill__label{font-family:"Inter";font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#c9d3bd;margin:0 0 .7em}
+.drill p:not(.drill__label){color:#eef1e9;margin:0 0 .6em}
+.drill p:last-child{margin-bottom:0}
+
+/* ── template library ── */
+.tpl-cat{margin-top:46px}
+.tpl-cat h3{font-family:"Fraunces",serif;font-weight:600;font-size:25px;color:var(--sage-dk);margin:0 0 .2em;padding-bottom:.3em;border-bottom:2px solid var(--sage-tint)}
+.tpl-grid{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.tpl{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tpl__name{font-family:"Inter";font-weight:600;font-size:15px;color:var(--ink);margin:0 0 .5em}
+.tpl__body{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-word;color:var(--ink-soft);padding-right:62px}
+.tpl__copy{position:absolute;top:14px;right:14px;font-family:"Inter";font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--sage-dk);background:var(--sage-tint);border:none;border-radius:7px;padding:6px 12px;cursor:pointer;transition:background .15s}
+.tpl__copy:hover{background:#dde3d4}
+.tpl__copy.done{background:var(--sage);color:#fff}
+
+/* ── closing ── */
+.closing{padding:72px 0 40px}
+.closing h2{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;margin:.1em 0 .6em}
+.closing .sign{margin-top:30px;padding-top:20px;border-top:2px solid var(--sage-tint);font-family:"Fraunces",serif;font-style:italic;font-size:20px;color:var(--sage-dk)}
+
+footer.foot{padding:34px 0 60px;color:var(--grey);font-size:13px;text-align:center}
+
+/* progress bar */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--clay);width:0;z-index:50}
+@media(min-width:1080px){.progress{left:280px}}
+
+a.skip{position:absolute;left:-999px}
+a.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99;border-radius:6px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<a href="#welcome" class="skip">Skip to content</a>
+<div class="progress" id="progress"></div>
+
+<aside class="sidenav">
+  <div class="brand">The Prompting Craft<small>From First Word to Master</small></div>
+  <nav id="sidenav-links">
+    <a href="#welcome">Welcome</a>
+<a href="#module-1"><span class="nav__num">01</span>What a Prompt Actually Is</a>
+<a href="#module-2"><span class="nav__num">02</span>The Anatomy of a Prompt</a>
+<a href="#module-3"><span class="nav__num">03</span>From Basic to Master — The Four Levels</a>
+<a href="#module-4"><span class="nav__num">04</span>Core Techniques That Multiply Quality</a>
+<a href="#module-5"><span class="nav__num">05</span>Prompting for Content &amp; Writing</a>
+<a href="#module-6"><span class="nav__num">06</span>Prompting for Images</a>
+<a href="#module-7"><span class="nav__num">07</span>Debugging Bad Outputs</a>
+<a href="#module-8"><span class="nav__num">08</span>Responsible &amp; Effective Use</a>
+<a href="#library"><span class="nav__num">★</span>Template Library</a>
+<a href="#close"><span class="nav__num">→</span>Where You Go From Here</a>
+  </nav>
+</aside>
+
+<div class="shell">
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">A Complete Course</p>
+      <h1>The Prompting Craft</h1>
+      <p class="sub">From First Word to Master</p>
+      <p class="tag">Text and image prompting, taught from the ground up — with 80+ real, copy-ready examples.</p>
+      <div class="meta">
+        <span class="chip">8 modules</span>
+        <span class="chip">80+ prompt examples</span>
+        <span class="chip">Text &amp; image</span>
+        <span class="chip">Copy-ready templates</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="welcome" id="welcome">
+    <div class="wrap">
+      <p class="eyebrow">Welcome</p>
+      <h2>Start here</h2>
+      <p>Most people type a question into an AI tool, get a mediocre answer, and conclude the tool is mediocre. The truth is almost always the opposite: the tool is capable, and the prompt asked too little of it.</p>
+<p>This course exists to close that gap. By the end, you will not be hunting for "magic prompts" on social media. You will understand why prompts work, so you can write your own for any situation — a sales email, a lesson plan, a poem, a product image, a piece of code you don't fully understand yet.</p>
+<p>The approach here is deliberately practical. Every concept is followed by real prompts you can copy, adapt, and use today. You will see weak prompts and strong prompts side by side, because the fastest way to learn the craft is to feel the difference. Many examples are drawn from two very different working worlds — a technical training business and a creative poetry-and-wellness brand — precisely to show that the same principles hold whether you are explaining database architecture or writing an affirmation card.</p>
+<p>You do not need any technical background. You need curiosity and a willingness to revise. Prompting is not a trick you learn once; it is a craft you sharpen over time. Let's begin.</p>
+      <h3>How to use this course</h3>
+      <ol class="howto">
+        <li>Work through the modules in order the first time. Each one builds on the last, and the early foundations make the advanced material click.</li>
+<li>Keep an AI tool open beside you. Every time you meet a prompt example, run it. Reading about prompting builds recognition; doing it builds skill.</li>
+<li>Steal and adapt. The examples are starting points, not scripture. Swap in your own topic, your own audience, your own voice. The bracketed placeholders like [topic] and [audience] are there for exactly this.</li>
+<li>Do the practice drill at the end of each module before moving on. They are short and they are where the learning actually lands.</li>
+<li>Return to the template library at the back whenever you face a real task. Over time you'll build your own library — that is the mark of someone who has truly internalized the craft.</li>
+      </ol>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+    <article class="module" id="module-1">
+      <header class="module__head">
+        <p class="eyebrow">Module 1</p>
+        <h2>What a Prompt Actually Is</h2>
+        <p class="lede">Before anatomy and technique, a mental model. A prompt is not a search query and it is not a magic spell. The most useful way to think about a prompt is this: you are briefing a brilliant, fast, literal-minded collaborator who knows a great deal about the world but nothing about your specific situation until you tell them.</p>
+<p class="lede">That single reframe explains almost everything that follows. A new collaborator who knows nothing about your project would need to know who they're being to you, what exactly you want, the background, what good looks like, and the constraints. Leave those out and they'll guess. Sometimes the guess is fine. Often it isn't — and the gap between a poor answer and an excellent one is almost never the model's intelligence. It's the quality of the brief.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>The literal-minded collaborator</h3>
+        <p>AI models do exactly what you say, not what you meant. This is frustrating until you realize it's also a superpower: it means you are fully in control. If the output is wrong, the prompt can almost always be made right.</p>
+<p>Consider the difference between these two requests to the same model:</p>
+        
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Weak — vague, leaves everything to guesswork</figcaption>
+      <pre class="panel__body">Write something about coffee.</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Strong — specific about who, what, and for whom</figcaption>
+      <pre class="panel__body">You are a copywriter for a small specialty coffee roaster. Write a 60-word product description for a medium-roast Ethiopian coffee with notes of blueberry and dark chocolate, aimed at home brewers who care about origin and ethical sourcing. Warm, confident tone. No clichés like "rich and bold."</pre>
+    </figure>
+        <p>The second prompt didn't require any special knowledge. It simply refused to leave gaps. That refusal — the habit of closing gaps before the model has to guess — is the core discipline of this entire course.</p>
+      </section>
+
+      <section class="sub">
+        <h3>Why "magic prompts" disappoint</h3>
+        <p>Social media is full of screenshots promising one secret prompt that does everything. They underwhelm in practice for a simple reason: a prompt written for someone else's situation cannot carry your context. The viral prompt that supposedly "teaches you any skill in four hours" is really just a well-worded request to be quizzed and challenged — useful, but not magic, and useless if it doesn't fit your actual goal.</p>
+<p>Once you understand the parts of a prompt, you stop collecting other people's prompts and start writing better ones than the ones you used to save. That is the entire promise of this course.</p>
+        
+        
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Take any boring, one-line request you might normally type ("give me dinner ideas"). Rewrite it three times, each time adding one more piece of specificity: first who the model is, then who it's for, then a concrete constraint. Run all four versions. Notice how the usefulness climbs.</p>
+    </aside>
+    </article></div>
+<div class="wrap">
+    <article class="module" id="module-2">
+      <header class="module__head">
+        <p class="eyebrow">Module 2</p>
+        <h2>The Anatomy of a Prompt</h2>
+        <p class="lede">Here is the heart of the course. Almost every strong prompt is built from six parts. You will not use all six every time — a quick question needs only one or two — but knowing all six means you always know what to add when an answer falls short.</p>
+<p class="lede">The six parts are: Role, Task, Context, Examples, Format, and Constraints. Learn them as a checklist you can run through in your head. When an output disappoints, the fix is almost always a missing part.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>1. Role — who the model should be</h3>
+        <p>Assigning a role sets the vocabulary, depth, and tone of everything that follows. "You are a patient kindergarten teacher" and "you are a senior systems architect" will explain the same concept in completely different registers.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Role example</figcaption>
+      <pre class="panel__body">You are a veteran technical instructor who has trained hundreds of career-changers with no IT background. You explain intimidating topics calmly and never make the learner feel behind.</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Role example (creative)</figcaption>
+      <pre class="panel__body">You are a poet in the contemplative tradition — spare, image-driven, allergic to cliché. You write the way still water reflects: simply, but with depth underneath.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>2. Task — the actual instruction</h3>
+        <p>The task is what you want done, stated as concretely as you can manage. Vague verbs ("help with," "look at," "improve") invite vague answers. Concrete verbs with concrete targets get concrete results.</p>
+        
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Weak task</figcaption>
+      <pre class="panel__body">Help me with my email.</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Strong task</figcaption>
+      <pre class="panel__body">Rewrite the email below so it is about 30% shorter, keeps a warm tone, and ends with a single clear call to action: booking a 15-minute call.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>3. Context — what it needs to know</h3>
+        <p>This is where most people under-invest, and it's the part with the highest payoff. Context is the background the model can't infer: your audience, your goal, what you've already tried, where this will be used, what matters to you. The model cannot read your mind. Tell it the things a competent stranger would need to know.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Context-rich prompt</figcaption>
+      <pre class="panel__body">Context: I run a 26-week Oracle database training program for career-changers. Most students have never worked in IT and are intimidated by the command line. This email goes to a student who has fallen two weeks behind and may be feeling discouraged. I want them to feel supported, not pressured, and to take one small next step. Task: Draft that email — under 150 words, warm, with one concrete next action.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>4. Examples — show, don't just tell</h3>
+        <p>Showing the model one or two samples of what you want is the single most powerful lever for matching a style or format. This is called giving the model a "shot." If you want output in your voice, paste something you've written and ask it to match the register. If you want a specific structure, show the structure.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Example-driven (style matching)</figcaption>
+      <pre class="panel__body">Here are two captions I've written before, so you can match my voice:<br><br>"Some mornings the light arrives before you're ready. Let it."<br>"You are not behind. You are exactly as unfinished as you're meant to be."<br><br>Now write three more in this same voice, each under 20 words, for a poetry collection about self-acceptance.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>5. Format — how you want it back</h3>
+        <p>Tell the model the shape of the output: length, structure, prose vs. bullets, a table, a numbered list, a specific number of options. If you don't specify, you'll get the model's default shape, which may not be yours.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Format-specified</figcaption>
+      <pre class="panel__body">Give me exactly 5 options. Format each as a single line, no more than 12 words, numbered 1 to 5. No explanations, no preamble — just the list.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>6. Constraints — the guardrails</h3>
+        <p>Constraints tell the model what to avoid or stay within. Negative instructions ("don't use the word 'journey'") are surprisingly powerful, and boundaries (word counts, reading levels, forbidden clichés) sharpen output dramatically.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Constraint-heavy</figcaption>
+      <pre class="panel__body">Constraints: Avoid the words "unlock," "journey," "empower," and "game-changer." Keep every sentence under 15 words. Write at a reading level a busy 12-year-old would find easy. No exclamation marks.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Putting all six together</h3>
+        <p>Here is one prompt using every part. Notice it reads like a clear brief, not a riddle. You can see each component doing its job.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">All six parts in one prompt</figcaption>
+      <pre class="panel__body">Role: You are a marketing copywriter who specializes in calm, non-hypey wellness brands.<br><br>Task: Write 3 Instagram captions to announce a new poetry book called "Quantum Awakening."<br><br>Context: The book is about spiritual growth and self-acceptance. The audience is women, mostly 30–55, who are tired of loud, salesy marketing and respond to quiet sincerity. The goal is to invite them to the link in bio, not to hard-sell.<br><br>Examples of the voice I want: "You are not behind. You are exactly as unfinished as you're meant to be."<br><br>Format: 3 captions, each under 40 words, each ending with a gentle invitation to the link in bio. Number them.<br><br>Constraints: No hashtags. No emojis. Avoid "journey," "unlock," and "transform."</pre>
+    </figure>
+        <p>Read that prompt again and notice: a stranger could run it and produce something useful, because nothing essential was left to guesswork. That is the whole game.</p>
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Take a real task you have this week. Write it as a prompt that deliberately uses all six parts — Role, Task, Context, Examples, Format, Constraints — even if it feels like overkill. Run it. Then delete the two parts you think mattered least and run it again. Seeing what breaks teaches you what each part was doing.</p>
+    </aside>
+    </article></div>
+<div class="wrap">
+    <article class="module" id="module-3">
+      <header class="module__head">
+        <p class="eyebrow">Module 3</p>
+        <h2>From Basic to Master — The Four Levels</h2>
+        <p class="lede">Skill in prompting grows in recognizable stages. Knowing which stage you're in tells you what to practice next. Here are the four levels, each with the same task shown at that level, so you can feel the climb.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>Level 1 — Basic: one clear instruction</h3>
+        <p>A single, specific instruction. This already beats most people, because most people are vague. The whole skill at this level is being precise about what you want.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Level 1</figcaption>
+      <pre class="panel__body">Summarize the article below in three sentences a non-expert could understand.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Level 2 — Intermediate: add role, context, and format</h3>
+        <p>Now you stack the anatomy. The same task becomes far more useful when you say who the model is, who it's for, and what shape you want back.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Level 2</figcaption>
+      <pre class="panel__body">You are a science journalist who writes for curious general readers. Summarize the article below for someone with no background in the subject. Give me: one plain-language sentence on what was found, then three short bullet points on why it matters. Avoid jargon entirely.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Level 3 — Advanced: examples and iteration</h3>
+        <p>At this level you bring examples and, crucially, you stop treating prompting as one-shot. You get a draft, then you steer. The conversation is the technique. You react to what came back and refine it.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Level 3 — first prompt</figcaption>
+      <pre class="panel__body">Here's the tone I want, from a summary I liked: "In short: the drug worked, but only for a narrow group — and that narrowness is the real story." Summarize the article below in that same crisp, slightly contrarian voice.</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Level 3 — follow-up steer</figcaption>
+      <pre class="panel__body">Good, but the second sentence is too abstract. Rewrite just that sentence so it names the specific group and the specific risk. Keep everything else.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Level 4 — Master: the prompt as a thinking tool</h3>
+        <p>Masters treat the prompt as an instrument for thinking, not a vending machine. They decompose big tasks into steps. They ask the model to reason before answering. They know when to start a fresh conversation versus keep iterating. And they build reusable templates for work they do often.</p>
+<p>One hallmark move: asking the model to think through structure before it writes. Another: asking the model to interrogate you before it begins, so it surfaces context you forgot to give.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Level 4 — reason before answering</figcaption>
+      <pre class="panel__body">Before you write anything, think step by step about how this summary should be structured for a skeptical expert versus a curious beginner. Lay out that structure first. Then, once you've decided, write only the beginner version.</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Level 4 — interrogate me first</figcaption>
+      <pre class="panel__body">I want you to help me write this, but first ask me up to 5 questions that would let you do it dramatically better. Don't write anything until I've answered.</pre>
+    </figure>
+        <p>That last prompt — "ask me questions first" — is one of the highest-leverage habits in this entire course. It flips the burden of context onto the model and routinely surfaces the one detail that would have made the first draft flat.</p>
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Pick one task and deliberately run it through all four levels, top to bottom. Save the four outputs side by side. This single exercise teaches more than any amount of reading, because you feel the gain at each step in your own work.</p>
+    </aside>
+    </article></div>
+<div class="wrap">
+    <article class="module" id="module-4">
+      <header class="module__head">
+        <p class="eyebrow">Module 4</p>
+        <h2>Core Techniques That Multiply Quality</h2>
+        <p class="lede">Beyond the anatomy, a handful of repeatable techniques reliably lift output quality across almost any task. These are the moves you'll reach for again and again once they're in your hands.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>Zero-shot, one-shot, few-shot</h3>
+        <p>"Shots" are examples you give the model. Zero-shot is no examples — just an instruction. One-shot gives a single example. Few-shot gives several. The more your task depends on a specific style or format, the more examples help.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Zero-shot</figcaption>
+      <pre class="panel__body">Classify this customer message as 'happy', 'frustrated', or 'neutral': "I've been waiting three days and still no reply."</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Few-shot (teaching by pattern)</figcaption>
+      <pre class="panel__body">Classify the tone. Examples:<br>"Thanks so much, this fixed it!" → happy<br>"Why is this still broken?" → frustrated<br>"I have a question about my invoice." → neutral<br><br>Now classify: "Day three, no response, and I'm losing patience."</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Chain-of-thought: ask for reasoning</h3>
+        <p>For anything involving logic, math, planning, or analysis, asking the model to reason step by step before giving its answer measurably improves accuracy. You're giving it room to work rather than forcing an instant verdict.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Chain-of-thought</figcaption>
+      <pre class="panel__body">A student's backup job runs at 2am and a reporting job runs at 2:15am, and the server slows to a crawl every night. Think through the possible causes step by step before suggesting a fix. Show your reasoning, then give your recommendation.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Decomposition: break big tasks into steps</h3>
+        <p>When a task is large, don't ask for the whole thing at once. Break it into stages and walk through them. This produces better quality and lets you correct course early.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Decomposition</figcaption>
+      <pre class="panel__body">We're going to build a 7-day email course outline together, one step at a time. Step 1: ask me about my audience and goal. Step 2: propose the 7 day-by-day topics and stop for my approval. Step 3: once I approve, draft day one only. Don't skip ahead.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Ask-me-questions: flip the burden</h3>
+        <p>Already met in Module 3, but it deserves its own place because it's so widely useful. Instead of front-loading every detail, you let the model pull the details out of you. Especially good when you're not sure what context even matters.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Ask-me-questions</figcaption>
+      <pre class="panel__body">I want to write a sales page for an online course, but I'm not sure what to include. Interview me: ask one question at a time, wait for my answer, and keep going until you have enough to write a strong first draft.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Give it a way to say 'I don't know'</h3>
+        <p>Models can produce confident, wrong answers. Explicitly permitting uncertainty reduces this. Tell the model it's allowed to flag what it isn't sure about — especially important for anything factual or technical, where a confident-but-wrong answer is worse than an honest 'verify this.'</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Permission to be uncertain</figcaption>
+      <pre class="panel__body">Explain how this Oracle feature works. If any part of this is something you're not fully certain about or that may have changed between versions, say so explicitly and tell me what to verify in the official documentation rather than guessing.</pre>
+    </figure>
+        <p>This technique matters most in high-stakes or technical domains. When teaching or making decisions on the output, an honest "I'm not sure, check here" is far more valuable than a smooth fabrication.</p>
+      </section>
+
+      <section class="sub">
+        <h3>Iterate with surgical edits</h3>
+        <p>When a draft is 80% right, don't regenerate from scratch — you'll lose the good parts. Instead, name what to keep and what to change. Surgical steering preserves what worked.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Surgical edit</figcaption>
+      <pre class="panel__body">This is close. Keep the first and third paragraphs exactly as they are. Rewrite only the second paragraph to be warmer and to remove the word "leverage." Everything else stays.</pre>
+    </figure>
+        
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Take a planning task (a trip, a launch, a study plan). Solve it once with a plain request, then again using decomposition plus ask-me-questions. Compare. The second version will feel like working with a thoughtful partner instead of a search box.</p>
+    </aside>
+    </article></div>
+<div class="wrap">
+    <article class="module" id="module-5">
+      <header class="module__head">
+        <p class="eyebrow">Module 5</p>
+        <h2>Prompting for Content &amp; Writing</h2>
+        <p class="lede">This module is a working toolkit for the most common writing tasks, with ready-to-adapt prompts. The lessons are general; many examples lean into real-world brand work so you can see how voice and context get applied. Swap the bracketed pieces for your own.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>Matching a voice</h3>
+        <p>The reliable path to on-brand writing is to show the model your voice, then constrain it. Never assume it knows your style — demonstrate it.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Voice capture</figcaption>
+      <pre class="panel__body">I'm going to paste three things I've written. Study them and describe my writing voice back to me in a short "style guide" — sentence length, tone, rhythm, words I lean on, words I'd never use. Then keep that style guide in mind for everything you write for me after this. [paste 3 samples]</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Voice application</figcaption>
+      <pre class="panel__body">Using the style guide we just built, write a short welcome message for new subscribers to my email list. Under 120 words. It should feel like me, not like marketing.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Social media captions and posts</h3>
+        <p>Captions live or die on specificity and restraint. Give the platform, the audience, the goal, and hard limits.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Caption set</figcaption>
+      <pre class="panel__body">Write 5 Instagram captions to promote a journal called "The Companion Journal." Audience: women interested in reflection and self-acceptance, tired of hype. Each under 40 words. Each should end with a soft invitation to the link in bio. No hashtags, no emojis, no exclamation marks. Avoid "journey" and "unlock."</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Hook variations</figcaption>
+      <pre class="panel__body">Give me 10 different opening lines (hooks) for a short post about why rest is productive. Vary the approach: some questions, some bold statements, some small confessions. Each under 12 words. No clichés.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Email that gets opened and answered</h3>
+        <p>Email rewards clarity and a single clear ask. Specify the relationship, the goal, the tone, and the one action you want.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Cold outreach</figcaption>
+      <pre class="panel__body">Write a short cold email to a potential corporate client who hires database administrators. Goal: get a 15-minute intro call. I train and place career-changers as junior DBAs. Tone: confident, respectful of their time, zero fluff. Under 120 words. One clear call to action. Give me two subject line options.</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Warm follow-up</figcaption>
+      <pre class="panel__body">Write a gentle follow-up email to someone who downloaded my free guide two weeks ago but hasn't replied. I don't want to be pushy. Remind them of the value, offer one genuinely helpful next step, and make it easy to say yes or no. Under 100 words.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Long-form: articles, guides, lessons</h3>
+        <p>For anything long, separate planning from writing. Get the structure right first, approve it, then draft section by section.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Outline first</figcaption>
+      <pre class="panel__body">I want to write a 1,200-word beginner's guide to [topic] for [audience]. Before writing, propose a clear outline: a working title, the 4–6 main sections, and one sentence on what each section will cover. Stop there and wait for my approval.</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Draft one section</figcaption>
+      <pre class="panel__body">Great outline. Now draft only Section 2. Match this voice: [short sample]. Keep it concrete with at least one real example. No bullet lists — flowing prose. Around 200 words.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Repurposing one piece into many</h3>
+        <p>A single strong piece of content can become a week of material. Tell the model the source, the destinations, and the constraints of each.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Repurpose engine</figcaption>
+      <pre class="panel__body">Here's a 600-word blog post. Turn it into: (1) a 5-tweet thread, (2) one LinkedIn post under 150 words, (3) three Instagram captions under 40 words each, and (4) one short email teaser that drives clicks to the full post. Keep my voice consistent across all of them. [paste post]</pre>
+    </figure>
+        
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Build your own reusable "voice guide" prompt: paste three things you've written and have the model describe your style. Save its answer. From now on, paste that style guide at the top of any writing prompt and watch how much more like you the output becomes.</p>
+    </aside>
+    </article></div>
+<div class="wrap">
+    <article class="module" id="module-6">
+      <header class="module__head">
+        <p class="eyebrow">Module 6</p>
+        <h2>Prompting for Images</h2>
+        <p class="lede">Image prompting is a related but distinct craft. Where text prompts read like a brief, image prompts work more like stacking descriptive layers. Tools differ (Midjourney, and others), but the anatomy below transfers across almost all of them. The skill is learning which words actually move the picture, then changing one thing at a time so you learn what each lever does.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>The anatomy of an image prompt</h3>
+        <p>A strong image prompt usually layers six kinds of description: subject, style or medium, composition and framing, lighting, color and mood, and technical parameters like aspect ratio. Leave a layer out and the tool fills it with its own default — which is why generic prompts produce generic images.</p>
+        
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Weak image prompt</figcaption>
+      <pre class="panel__body">a woman meditating</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Strong image prompt (layered)</figcaption>
+      <pre class="panel__body">A woman with closed eyes sitting cross-legged, hands resting open on her knees, soft and serene expression :: watercolor painting with loose, flowing edges :: centered composition with generous negative space above her head :: soft diffused morning light from the left :: muted palette of sage green, warm cream, and dusty rose :: calm, contemplative mood :: aspect ratio 4:5</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Subject — be concrete</h3>
+        <p>Vague subjects yield vague images. Name what's in the frame and a few specific details: posture, expression, what they're doing, what they're wearing or holding.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Subject specificity</figcaption>
+      <pre class="panel__body">An older woman's weathered hands cupping a small clay bowl of dried lavender, fingers gently curled, a worn silver ring on one finger</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Style and medium — your biggest lever</h3>
+        <p>The single most transformative choice is the medium. The same subject as an oil painting, a line drawing, a film photograph, or a 3D render are four different worlds. Build a personal vocabulary of styles that reliably produce the look you want.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Style swaps (same subject)</figcaption>
+      <pre class="panel__body">...as a delicate single-line ink drawing, minimal, lots of white space</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Style swaps (same subject)</figcaption>
+      <pre class="panel__body">...as a soft-focus 35mm film photograph, gentle grain, natural tones</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Style swaps (same subject)</figcaption>
+      <pre class="panel__body">...as a textured oil painting with visible brushstrokes, impressionist feel</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Composition, lighting, color, mood</h3>
+        <p>Composition controls where things sit and how much breathing room they have — vital when you need space for text on a card or cover. Lighting does more emotional work than almost any other element. Color and mood words tie the feeling together.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Composition for text space</figcaption>
+      <pre class="panel__body">...centered low in the frame with large empty negative space in the upper two-thirds, leaving room for a title</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Lighting for mood</figcaption>
+      <pre class="panel__body">...soft golden-hour light, long gentle shadows, warm and nostalgic</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Color and mood</figcaption>
+      <pre class="panel__body">...muted earth-tone palette of clay, sand, and sage; quiet, grounded, meditative atmosphere</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Building a consistent visual family</h3>
+        <p>For a product line — a deck of cards, a journal, a cover series — consistency is everything. The trick is a repeatable formula: keep your style, lighting, and palette language fixed, and vary only the subject. Save your formula and reuse it so every piece looks like a member of the same family.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Reusable formula (vary only the subject)</figcaption>
+      <pre class="panel__body">[SUBJECT] :: soft watercolor with loose flowing edges :: centered with generous negative space :: diffused morning light :: muted palette of sage green, warm cream, and dusty rose :: calm contemplative mood :: aspect ratio 4:5</pre>
+    </figure>
+
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Same formula, new subject</figcaption>
+      <pre class="panel__body">A single open hand releasing three small paper birds :: soft watercolor with loose flowing edges :: centered with generous negative space :: diffused morning light :: muted palette of sage green, warm cream, and dusty rose :: calm contemplative mood :: aspect ratio 4:5</pre>
+    </figure>
+        <p>Notice only the subject changed. Everything after the first "::" is your locked formula. This is how you produce a whole collection that feels intentional rather than assembled from a grab-bag.</p>
+      </section>
+
+      <section class="sub">
+        <h3>Iterating images systematically</h3>
+        <p>When an image is close but not right, resist the urge to rewrite everything. Change one variable, regenerate, and observe. This is how you learn what each word actually does — and how you build the instinct that separates beginners from masters.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">One-variable iteration</figcaption>
+      <pre class="panel__body">Same prompt as before, but change only the lighting to "dramatic side light with deep shadows" and keep everything else identical.</pre>
+    </figure>
+        
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Write one layered image prompt using all six layers. Generate it. Then make four more versions changing exactly one layer each time — medium, then lighting, then palette, then composition. Lay the five images side by side. You'll learn more about image prompting from this one drill than from any list of "best prompts."</p>
+    </aside>
+    </article></div>
+<div class="wrap">
+    <article class="module" id="module-7">
+      <header class="module__head">
+        <p class="eyebrow">Module 7</p>
+        <h2>Debugging Bad Outputs</h2>
+        <p class="lede">When an output disappoints, it is rarely a dead end. It's a diagnostic. This module is a troubleshooting guide: match the symptom to the cause to the fix. Over time this becomes instinct, and you'll fix a weak answer in one revision instead of five.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>The diagnostic mindset</h3>
+        <p>A weak answer is information. It tells you which part of your prompt was thin. Run the anatomy as a checklist: was the role missing? the context? the format? Almost every disappointing output traces back to a gap you can name and fill.</p>
+        
+        
+      </section>
+
+      <section class="sub">
+        <h3>Common symptoms and their fixes</h3>
+        <p>Below are the failures you'll meet most often, each with the usual cause and the move that fixes it.</p>
+        
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Symptom: too generic / could apply to anyone</figcaption>
+      <pre class="panel__body">Fix — add context and specificity. Tell it exactly who this is for and what makes your situation particular. Try: "This feels generic. Rewrite it specifically for [audience], referencing [specific detail]. Cut anything that could apply to just anyone."</pre>
+    </figure>
+
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Symptom: wrong tone / off-brand</figcaption>
+      <pre class="panel__body">Fix — show, don't tell. Paste an example of the voice you want. Try: "The tone is off. Match this instead: [paste sample]. Notice the rhythm and restraint."</pre>
+    </figure>
+
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Symptom: too long and rambling</figcaption>
+      <pre class="panel__body">Fix — constrain hard. Try: "Cut this to under 100 words. Keep only the single strongest idea. Remove every sentence that isn't essential."</pre>
+    </figure>
+
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Symptom: confidently wrong on facts</figcaption>
+      <pre class="panel__body">Fix — permit uncertainty and ask for verification. Try: "Go back through this and flag anything you're not certain about. For each flagged item, tell me what to verify and where, rather than guessing."</pre>
+    </figure>
+
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Symptom: ignored part of my instruction</figcaption>
+      <pre class="panel__body">Fix — isolate and re-issue. Long prompts can bury instructions. Try: "You missed one requirement: [restate it clearly]. Apply only that change and keep the rest."</pre>
+    </figure>
+
+    <figure class="panel panel--weak">
+      <figcaption class="panel__label">Symptom: bland, safe, lifeless writing</figcaption>
+      <pre class="panel__body">Fix — ask for range, then choose. Try: "Give me 3 versions: one understated, one bolder, one a little unexpected. I'll pick a direction from there."</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>When to iterate vs. start fresh</h3>
+        <p>If the draft is mostly right, iterate with surgical edits. If it's fundamentally off — wrong premise, wrong direction — don't keep patching. Start a new conversation with a better prompt. Patching a broken foundation wastes more time than rebuilding it.</p>
+        
+        
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Find an old, disappointing AI output you saved (or generate a deliberately lazy one). Diagnose it: which anatomy part was missing? Write one targeted follow-up that fixes exactly that gap. Confirm for yourself that precise diagnosis beats vague "make it better" every time.</p>
+    </aside>
+    </article></div>
+<div class="wrap">
+    <article class="module" id="module-8">
+      <header class="module__head">
+        <p class="eyebrow">Module 8</p>
+        <h2>Responsible &amp; Effective Use</h2>
+        <p class="lede">Becoming genuinely good at prompting includes knowing the tool's limits and using it with judgment. This short module keeps you — and anyone you teach or sell to — out of the common traps.</p>
+      </header>
+      
+      <section class="sub">
+        <h3>Verify what matters</h3>
+        <p>AI can produce fluent, confident, wrong answers. For anything factual, technical, legal, financial, medical, or otherwise consequential, treat the output as a capable first draft to verify, not a final authority. The more it matters, the more you check it against a trusted source.</p>
+        
+    <figure class="panel panel--strong">
+      <figcaption class="panel__label">Build verification into the prompt</figcaption>
+      <pre class="panel__body">After you answer, add a short section called "Check before you rely on this" listing the specific claims I should independently verify and where I'd confirm them.</pre>
+    </figure>
+        
+      </section>
+
+      <section class="sub">
+        <h3>Don't outsource your judgment</h3>
+        <p>The model is a thinking partner, not a replacement for your own understanding. This matters especially when learning: an answer you didn't work for can create false confidence. Use AI to accelerate understanding, then make sure you can stand behind the result yourself.</p>
+        
+        
+      </section>
+
+      <section class="sub">
+        <h3>Protect privacy and ownership</h3>
+        <p>Be thoughtful about pasting sensitive personal data, client confidential information, or anything you wouldn't want stored or seen. And when you create content for resale or publication, make sure the final work is genuinely yours — shaped, edited, and owned by you, not just lifted wholesale from a generator.</p>
+        
+        
+      </section>
+
+      <section class="sub">
+        <h3>Be honest with your audience</h3>
+        <p>If you teach or sell prompting, resist the hype that fills social media. Promising people they'll "master any skill in four hours" sets them up to fail. Honest framing — AI as a powerful accelerant that still requires effort and verification — builds trust that outlasts any viral post.</p>
+        
+        
+      </section>
+      
+    <aside class="drill">
+      <p class="drill__label">Practice drill</p>
+      <p>Take any factual or technical answer you've gotten from an AI tool and run the verification prompt above on it. Notice which claims it flags. This habit alone separates careful professionals from people who get burned.</p>
+    </aside>
+    </article></div>
+    <div class="wrap">
+    <article class="module" id="library">
+      <header class="module__head">
+        <p class="eyebrow">Appendix</p>
+        <h2>The Template Library</h2>
+        <p class="lede">Copy-ready prompt skeletons for recurring work. Replace the bracketed pieces with your own specifics, then tap copy. Over time, add your own — a growing personal library is the real sign of mastery.</p>
+      </header>
+      
+      <section class="tpl-cat">
+        <h3>Writing &amp; Content</h3>
+        <div class="tpl-grid">
+      <div class="tpl">
+        <p class="tpl__name">Voice capture</p>
+        <pre class="tpl__body">I'll paste three things I've written. Study them and write me a short style guide: sentence length, tone, rhythm, words I lean on, words I'd never use. [paste samples]</pre>
+        <button class="tpl__copy" data-copy="I'll paste three things I've written. Study them and write me a short style guide: sentence length, tone, rhythm, words I lean on, words I'd never use. [paste samples]">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Caption set</p>
+        <pre class="tpl__body">Write [N] [platform] captions for [thing]. Audience: [who]. Each under [N] words, ending with [desired action]. Avoid [forbidden words]. No hashtags unless I ask.</pre>
+        <button class="tpl__copy" data-copy="Write [N] [platform] captions for [thing]. Audience: [who]. Each under [N] words, ending with [desired action]. Avoid [forbidden words]. No hashtags unless I ask.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Hooks</p>
+        <pre class="tpl__body">Give me 10 opening lines for a post about [topic]. Vary the approach — questions, bold claims, small confessions. Each under 12 words. No clichés.</pre>
+        <button class="tpl__copy" data-copy="Give me 10 opening lines for a post about [topic]. Vary the approach — questions, bold claims, small confessions. Each under 12 words. No clichés.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Cold email</p>
+        <pre class="tpl__body">Write a cold email to [recipient] to achieve [goal]. Context: [who I am, what I offer]. Tone: confident, brief, respectful of their time. Under [N] words. One clear call to action. Give two subject lines.</pre>
+        <button class="tpl__copy" data-copy="Write a cold email to [recipient] to achieve [goal]. Context: [who I am, what I offer]. Tone: confident, brief, respectful of their time. Under [N] words. One clear call to action. Give two subject lines.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Outline-first article</p>
+        <pre class="tpl__body">I want to write a [length] piece on [topic] for [audience]. Before writing, propose a title and a 4–6 section outline with one sentence each. Stop and wait for approval.</pre>
+        <button class="tpl__copy" data-copy="I want to write a [length] piece on [topic] for [audience]. Before writing, propose a title and a 4–6 section outline with one sentence each. Stop and wait for approval.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Repurpose</p>
+        <pre class="tpl__body">Turn this [source] into: a thread, one short LinkedIn post, three captions, and an email teaser. Keep my voice consistent. [paste source]</pre>
+        <button class="tpl__copy" data-copy="Turn this [source] into: a thread, one short LinkedIn post, three captions, and an email teaser. Keep my voice consistent. [paste source]">Copy</button>
+      </div></div>
+      </section>
+
+      <section class="tpl-cat">
+        <h3>Thinking &amp; Problem-Solving</h3>
+        <div class="tpl-grid">
+      <div class="tpl">
+        <p class="tpl__name">Reason first</p>
+        <pre class="tpl__body">Before answering, think step by step about [problem]. Show your reasoning, then give a clear recommendation.</pre>
+        <button class="tpl__copy" data-copy="Before answering, think step by step about [problem]. Show your reasoning, then give a clear recommendation.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Interview me</p>
+        <pre class="tpl__body">I want help with [task] but I'm not sure what to include. Interview me one question at a time until you have enough to do it well. Don't start until you do.</pre>
+        <button class="tpl__copy" data-copy="I want help with [task] but I'm not sure what to include. Interview me one question at a time until you have enough to do it well. Don't start until you do.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Decompose</p>
+        <pre class="tpl__body">We'll build [big thing] in stages. Step 1: [first stage], then stop for my approval. Don't skip ahead.</pre>
+        <button class="tpl__copy" data-copy="We'll build [big thing] in stages. Step 1: [first stage], then stop for my approval. Don't skip ahead.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Stress-test</p>
+        <pre class="tpl__body">Argue the strongest case against this idea: [idea]. Then tell me which objections actually hold up and which don't.</pre>
+        <button class="tpl__copy" data-copy="Argue the strongest case against this idea: [idea]. Then tell me which objections actually hold up and which don't.">Copy</button>
+      </div></div>
+      </section>
+
+      <section class="tpl-cat">
+        <h3>Learning (used honestly)</h3>
+        <div class="tpl-grid">
+      <div class="tpl">
+        <p class="tpl__name">Find the keystone</p>
+        <pre class="tpl__body">Before explaining [topic], tell me the single most important idea that makes everything else easier to understand. Explain only that first, with an everyday analogy. Then check my understanding with a couple of questions.</pre>
+        <button class="tpl__copy" data-copy="Before explaining [topic], tell me the single most important idea that makes everything else easier to understand. Explain only that first, with an everyday analogy. Then check my understanding with a couple of questions.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Practice by doing</p>
+        <pre class="tpl__body">Don't just explain [concept]. Put me in a realistic situation where I'd have to use it. When I get something wrong, ask me a question that helps me find my own mistake before you reveal the answer.</pre>
+        <button class="tpl__copy" data-copy="Don't just explain [concept]. Put me in a realistic situation where I'd have to use it. When I get something wrong, ask me a question that helps me find my own mistake before you reveal the answer.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Feynman check</p>
+        <pre class="tpl__body">I just studied [topic]. I'll explain it simply, as if to a beginner. Stop me whenever I use a word I haven't really understood or skip a step. At the end, tell me what my gaps reveal.</pre>
+        <button class="tpl__copy" data-copy="I just studied [topic]. I'll explain it simply, as if to a beginner. Stop me whenever I use a word I haven't really understood or skip a step. At the end, tell me what my gaps reveal.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Honest learning path</p>
+        <pre class="tpl__body">My goal is [specific goal] by [deadline]. I already know [what you know]. Build a realistic learning path of small daily tasks. Be honest about what takes longer than people claim, and flag anything I'll need to verify or practice rather than just read.</pre>
+        <button class="tpl__copy" data-copy="My goal is [specific goal] by [deadline]. I already know [what you know]. Build a realistic learning path of small daily tasks. Be honest about what takes longer than people claim, and flag anything I'll need to verify or practice rather than just read.">Copy</button>
+      </div></div>
+      </section>
+
+      <section class="tpl-cat">
+        <h3>Images</h3>
+        <div class="tpl-grid">
+      <div class="tpl">
+        <p class="tpl__name">Layered image prompt</p>
+        <pre class="tpl__body">[subject with specific details] :: [style/medium] :: [composition/framing] :: [lighting] :: [color palette] :: [mood] :: aspect ratio [X:Y]</pre>
+        <button class="tpl__copy" data-copy="[subject with specific details] :: [style/medium] :: [composition/framing] :: [lighting] :: [color palette] :: [mood] :: aspect ratio [X:Y]">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Locked brand formula</p>
+        <pre class="tpl__body">[SUBJECT] :: [your fixed style] :: [your fixed composition] :: [your fixed lighting] :: [your fixed palette] :: [your fixed mood] :: aspect ratio [X:Y]  — change only the SUBJECT to keep a collection consistent.</pre>
+        <button class="tpl__copy" data-copy="[SUBJECT] :: [your fixed style] :: [your fixed composition] :: [your fixed lighting] :: [your fixed palette] :: [your fixed mood] :: aspect ratio [X:Y]  — change only the SUBJECT to keep a collection consistent.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">One-variable iteration</p>
+        <pre class="tpl__body">Same prompt as before, but change only [one element] to [new value]. Keep everything else identical.</pre>
+        <button class="tpl__copy" data-copy="Same prompt as before, but change only [one element] to [new value]. Keep everything else identical.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Text-space composition</p>
+        <pre class="tpl__body">...positioned [low/to one side] with large empty negative space [where], leaving room for a title or text overlay.</pre>
+        <button class="tpl__copy" data-copy="...positioned [low/to one side] with large empty negative space [where], leaving room for a title or text overlay.">Copy</button>
+      </div></div>
+      </section>
+
+      <section class="tpl-cat">
+        <h3>Quality Control</h3>
+        <div class="tpl-grid">
+      <div class="tpl">
+        <p class="tpl__name">De-generic</p>
+        <pre class="tpl__body">This is too generic. Rewrite it specifically for [audience], referencing [specific detail]. Cut anything that could apply to just anyone.</pre>
+        <button class="tpl__copy" data-copy="This is too generic. Rewrite it specifically for [audience], referencing [specific detail]. Cut anything that could apply to just anyone.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Tone fix</p>
+        <pre class="tpl__body">The tone is off. Match this voice instead: [paste sample].</pre>
+        <button class="tpl__copy" data-copy="The tone is off. Match this voice instead: [paste sample].">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Tighten</p>
+        <pre class="tpl__body">Cut this to under [N] words. Keep only the strongest idea. Remove every non-essential sentence.</pre>
+        <button class="tpl__copy" data-copy="Cut this to under [N] words. Keep only the strongest idea. Remove every non-essential sentence.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Verify</p>
+        <pre class="tpl__body">Flag anything here you're not fully certain about. For each, tell me what to verify and where, rather than guessing.</pre>
+        <button class="tpl__copy" data-copy="Flag anything here you're not fully certain about. For each, tell me what to verify and where, rather than guessing.">Copy</button>
+      </div>
+
+      <div class="tpl">
+        <p class="tpl__name">Surgical edit</p>
+        <pre class="tpl__body">Keep [parts to keep] exactly as they are. Change only [specific part] to [desired change]. Everything else stays.</pre>
+        <button class="tpl__copy" data-copy="Keep [parts to keep] exactly as they are. Change only [specific part] to [desired change]. Everything else stays.">Copy</button>
+      </div></div>
+      </section>
+    </article></div>
+
+    <section class="closing" id="close">
+      <div class="wrap">
+        <p class="eyebrow">Where you go from here</p>
+        <h2>The craft is yours now</h2>
+        <p>You now have what most people chasing "viral prompts" never get: the underlying craft. You understand that a prompt is a brief to a literal-minded collaborator, that almost every strong prompt is built from six nameable parts, that skill climbs through four recognizable levels, and that a disappointing output is a diagnosis rather than a dead end.</p>
+<p>The way you get better from here is not by reading more. It's by doing the drills, building your own template library, and paying attention to what each change does to the output. Every real task is a rep. Within a few weeks of deliberate practice, you'll write prompts better than any you used to save from a screenshot — and you'll be able to teach this craft to others with a clear conscience, because you'll be teaching the real thing.</p>
+<p>Keep this guide nearby, return to the template library often, and let your own collection grow. That growing library, more than anything else, is the mark of someone who has genuinely mastered the craft.</p>
+        <p class="sign">The Prompting Craft</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">The Prompting Craft — From First Word to Master</div>
+  </footer>
+</div>
+
+<script>
+// progress bar
+const bar=document.getElementById('progress');
+const onScroll=()=>{const h=document.documentElement;const sc=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(sc*100)+'%';};
+document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// copy buttons
+document.querySelectorAll('.tpl__copy').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const text=btn.getAttribute('data-copy').replace(/&#10;/g,'\n');
+    try{await navigator.clipboard.writeText(text);}catch(e){
+      const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+    }
+    const old=btn.textContent;btn.textContent='Copied';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent=old;btn.classList.remove('done');},1400);
+  });
+});
+
+// active nav highlighting
+const links=[...document.querySelectorAll('#sidenav-links a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=map.get(e.target.id);if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+['welcome','library','close',...["module-1","module-2","module-3","module-4","module-5","module-6","module-7","module-8"]].forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+</script>
+</body>
+</html>
